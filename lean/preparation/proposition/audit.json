@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source admits singular positive semidefinite matrices. The additional empty index set gives an equality of zero traces.",
+      "clause": "finite-psd-pairs",
+      "conclusion": "The following inequality must hold for every pair satisfying both assumptions in each quantified dimension.",
+      "definitions": "Matrix (Fin d) (Fin d) ℂ realizes square complex matrices with the same finite row and column index set.",
+      "dependencies": "Mathlib supplies the matrix type and positive semidefinite predicate used in the hypothesis. The target defines the word operations locally.",
+      "hypotheses": "A.PosSemidef and B.PosSemidef are the two positive semidefinite assumptions in the paper and in both translations.",
+      "nonvacuity": "Identity and zero matrices furnish admissible pairs in every positive dimension, with no existential witness required.",
+      "quantifiers": "The universal quantifiers range over the dimension d and independently over each of the two matrices at that dimension.",
+      "scope_and_credit": "The domain is the positive semidefinite one of Hägele’s displayed product comparison. TrureTuring’s theorem also permits Hermitian B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The word recursion starts with the sole empty word at counts zero and zero. Its evaluation is the matrix identity.",
+      "clause": "ordered-word-enumeration",
+      "conclusion": "The 126 summands of the Lean list sum match the terms of the paper’s trace of the word sum through linearity of trace.",
+      "definitions": "The true-prefix and false-prefix branches partition the words by their first letter. Evaluation multiplies that factor on the left of the remaining product.",
+      "dependencies": "The enumeration and evaluation are declared in the frozen Target.lean. The result compares their traces using Mathlib trace and list sum.",
+      "hypotheses": "Both letters have the same square matrix type, so every ordered word evaluates to a matrix with that type.",
+      "nonvacuity": "Choosing the four B positions among nine gives 126 words, including the distinct orders AAAAA BBBB and BBBB AAAAA.",
+      "quantifiers": "Each word in the sum has exactly five occurrences of A and four occurrences of B, with every ordering included once.",
+      "scope_and_credit": "The counting and normalization come from the definition of the word average in Hägele’s §1, specialized to five and four factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent 5/4 is positive, so the spectral power also assigns zero to zero eigenvalues. The inequality includes this boundary without inverses.",
+      "clause": "spectral-power-comparison",
+      "conclusion": "Multiplication by the positive number 126 turns the source average into the word sum and places the product trace on the smaller side of Lean’s ≤.",
+      "definitions": "The real exponent 5/4 denotes the positive semidefinite spectral power of A. The outer exponent four gives a fourth matrix power of the product with B.",
+      "dependencies": "The Mathlib real matrix power uses the spectral calculus on positive semidefinite A. The natural fourth matrix power uses ordinary multiplication.",
+      "hypotheses": "Positive semidefiniteness is sufficient for the spectral power. The domain includes singular factors.",
+      "nonvacuity": "For one-dimensional nonnegative scalar inputs both sides reduce to the same monomial before scaling, and noncommuting inputs are included at higher dimensions.",
+      "quantifiers": "The source display specializes the parameters to n equal to five and m equal to four, while the dimension and factors remain universally quantified.",
+      "scope_and_credit": "Hägele’s Theorem 2 proves this bidegree in dimension at most two. RefinedBMV.product_bound54 is the cited unrestricted finite-dimensional result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cyclic permutation of factors works for singular A because it only rearranges a trace of products and requires no matrix inverse.",
+      "clause": "real-trace-comparison",
+      "conclusion": "The sum of word traces and the spectral-product trace are real. Taking real parts therefore preserves both real values and their ordering.",
+      "definitions": "The adjoint of an ordered product of Hermitian factors is the reversed product. Splitting A^(5/4) into two factors A^(5/8) gives the symmetric product.",
+      "dependencies": "Linearity of real part and trace, adjoint reversal of a product, and cyclicity identify the source values with the real-valued expressions in Lean.",
+      "hypotheses": "The two PSD hypotheses imply Hermiticity. The spectral power of A is Hermitian, and the product with B sandwiched between the two equal powers is Hermitian.",
+      "nonvacuity": "An individual ordered word may have complex trace. Closure under reversal gives a real sum for every admissible pair.",
+      "quantifiers": "Reversal acts on the entire finite word set for every admissible pair. The cyclic trace identity applies to every such pair.",
+      "scope_and_credit": "The explanation accounts for the real parts in this formalization of the original product display and uses the same unnormalized trace on both sides.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This equality closes the one additional dimension covered by the Lean binder and expressly noted in both translations.",
+      "clause": "empty-dimension",
+      "conclusion": "The empty-dimension inequality specializes to zero less than or equal to zero on the real line.",
+      "definitions": "Fin 0 is empty, so the matrix trace is an empty diagonal sum. The same 126 formal words still appear in the list.",
+      "dependencies": "The definition of matrix trace as a sum over the diagonal and the finite list sum suffice to check the zero-dimension case.",
+      "hypotheses": "The positive semidefinite hypotheses have their ordinary matrix meaning also on the empty index set.",
+      "nonvacuity": "The positive-dimensional instances still cover all pairs of positive semidefinite matrices, including noncommuting pairs.",
+      "quantifiers": "Lean quantifies over natural dimensions starting at zero, and positive dimensions recover the full range of the original statement.",
+      "scope_and_credit": "The empty index set is an explicit formalization convention in the frozen README. The paper supplies the positive-dimensional comparison.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "09a93f4ca7be86610e93158ac8fcd9d395efeafc6a2cdf0468581bcb84bb6047",
+  "repository": "lean4human/L4H-20261210-093558-2E09-HageleRefinedBMV54ProductBound",
+  "reviewer_operation": "site-review-tiNjwuMozesHWx99DgPHcn41-2U8QgPs3Xg1_DjofI8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire Original statement and Definitions and assumptions sections of the frozen README were compared with the frozen Lean declaration. The five clauses cover the matrix domain and both PSD hypotheses, the complete word enumeration and evaluation, the normalized spectral-power lower bound, the real-trace interpretation, and the documented empty-dimension extension. Hägele defines the average and states (Eₙ,ₘ) on printed p. 2. Theorem 2 covers (5,4) through dimension two, and Lemma 2 on p. 3 gives (L₅,₄) on exponential inputs. The registered TrureTuring product theorem supplies the full formal solution at its fixed revision.",
+  "source_digest": "d781799cabec227acb67a8fdcf1fbd093fc67d7d3c8e8807c690b593603ce57a",
+  "target_id": "proposition"
+}
