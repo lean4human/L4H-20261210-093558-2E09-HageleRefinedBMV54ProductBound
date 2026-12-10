@@ -24,6 +24,30 @@
           "value": "这一情形把九因子有序字的谱幂下界推广到任意有限复维数，并由引理 2 推出相应的矩阵指数下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty dimension yields zero traces. Positive spectral exponents cover zero eigenvalues, so singular matrices remain in the domain.",
+        "correspondence": {
+          "conclusion": "The mean trace of the 126 words is at least the trace of the fourth matrix power of the product of A^(5/4) and B.",
+          "correspondence": "The Lean list uses true for A and false for B, sums the real trace values, and multiplies the real spectral-product trace by 126 to express the same comparison.",
+          "definitions": "The word set uses every placement of four copies of B among nine slots. The formula uses ordered matrix multiplication, ordinary trace, and the spectral power of A.",
+          "hypotheses": "Both matrices are positive semidefinite over the complex numbers, have the same finite size, and may be singular.",
+          "reviewer": "site-review-tiNjwuMozesHWx99DgPHcn41-2U8QgPs3Xg1_DjofI8",
+          "scope": "Theorem 2 covers this bidegree through dimension two. Lemma 2 derives the separate exponential comparison on exponential inputs. The full product theorem is credited to TrureTuring.",
+          "source_statement": "Printed p. 2 of arXiv:2611.00129v1 defines the average and displays (Eₙ,ₘ). The frozen statement specializes it to (5,4)."
+        },
+        "dependencies": "The target imports Mathlib for matrix algebra, spectral power and trace. The cited Solution.lean uses the pinned TrureTuring declaration with a word permutation and an evaluation equality.",
+        "domains": "Lean represents all finite complex matrix dimensions by Fin d for natural d and requires positive semidefiniteness separately for each factor.",
+        "evidence": {
+          "audit_sha256": "e7c56244f7858bcb266f39946967dae1fd177a8d11d9957d5a347f0a3da060f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "09a93f4ca7be86610e93158ac8fcd9d395efeafc6a2cdf0468581bcb84bb6047"
+        },
+        "nonvacuity": "The positive-dimensional cases include scalar positive semidefinite matrices and arbitrary finite-dimensional pairs, including noncommuting positive semidefinite matrices.",
+        "preparer": "site-publication-f5b53abb13cf96431caaf297d7384303f3028f45",
+        "reviewer": "site-review-tiNjwuMozesHWx99DgPHcn41-2U8QgPs3Xg1_DjofI8",
+        "source_sha256": "d781799cabec227acb67a8fdcf1fbd093fc67d7d3c8e8807c690b593603ce57a",
+        "target_digest": "cf9dc8eca260d70864dd7517e1844f43fd5db1b8f036618fce59c134ac77a4b6"
+      },
       "source": {
         "authors": [
           "Daniel Hägele"
@@ -34,7 +58,7 @@
         "revision": "f5b53abb13cf96431caaf297d7384303f3028f45",
         "sha256": "d781799cabec227acb67a8fdcf1fbd093fc67d7d3c8e8807c690b593603ce57a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cf9dc8eca260d70864dd7517e1844f43fd5db1b8f036618fce59c134ac77a4b6"
     }
   }
