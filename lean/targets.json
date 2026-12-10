@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-093558-2E09-HageleRefinedBMV54ProductBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d$ be a positive integer and let $A,B\\in M_d(\\mathbb C)$ be positive semidefinite. Let $\\mathcal W_{5,4}$ be the set of all $\\binom{9}{4}=126$ ordered words with five copies of the letter $A$ and four copies of the letter $B$. For each word $w$, let $w(A,B)$ be the matrix product in the order of its letters. Does the following inequality hold for every such pair in every finite dimension?\n\n$$\n\\frac{1}{126}\\sum_{w\\in\\mathcal W_{5,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr)\n\\ \\ge\\ \\operatorname{Tr}\\bigl((A^{5/4} B)^4\\bigr).\n$$\n\nHere $\\operatorname{Tr}$ is the ordinary unnormalized trace and $A^{5/4}$ is the spectral power, also defined for singular $A$. Reversing a word conjugates its trace and permutes the words, so their average trace is real. By cyclicity the right-hand trace equals $\\operatorname{Tr}((A^{5/8} B A^{5/8})^4)$ and is real.",
+          "title": "The refined Bessis–Moussa–Villani spectral-power lower bound at (5,4) in every finite dimension",
+          "value": "This bidegree extends the spectral-power lower bound for nine-factor words to every finite complex dimension. Lemma 2 also gives the corresponding lower bound for matrix exponentials."
+        },
+        "zh": {
+          "statement": "设 $d$ 为正整数，$A,B\\in M_d(\\mathbb C)$ 为半正定矩阵。令 $\\mathcal W_{5,4}$ 为由五个字母 $A$ 和四个字母 $B$ 组成的全部 $\\binom{9}{4}=126$ 个有序字。对每个字 $w$，记 $w(A,B)$ 为按字母顺序得到的矩阵乘积。对每个有限维数及每一对这样的矩阵，是否都有下列不等式？\n\n$$\n\\frac{1}{126}\\sum_{w\\in\\mathcal W_{5,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr)\n\\ \\ge\\ \\operatorname{Tr}\\bigl((A^{5/4} B)^4\\bigr).\n$$\n\n这里 $\\operatorname{Tr}$ 是通常的非归一化矩阵迹，$A^{5/4}$ 是谱幂，在 $A$ 奇异时也有定义。反转字序会把迹变为其复共轭，并置换整个字集，故平均迹为实数。由迹的循环性，右侧等于 $\\operatorname{Tr}((A^{5/8} B A^{5/8})^4)$，也是实数。",
+          "title": "精化 Bessis–Moussa–Villani 猜想在任意有限维的 (5,4) 谱幂乘积下界",
+          "value": "这一情形把九因子有序字的谱幂下界推广到任意有限复维数，并由引理 2 推出相应的矩阵指数下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Hägele"
+        ],
+        "locator": "arXiv:2611.00129v1, §1, p. 2, (Eₙ,ₘ) at (5,4) and Theorem 2. Lemma 2, p. 3, gives the exponential consequence.",
+        "path": "README.md",
+        "prior_credit": "Daniel Hägele establishes this product comparison for d ≤ 2 in Theorem 2. The TrureTuring contributors prove the full finite-dimensional case at 1161e97e2525bf5f234321685d4420c8c52f30a4 in RefinedBMV.product_bound54, even for Hermitian B.",
+        "revision": "f5b53abb13cf96431caaf297d7384303f3028f45",
+        "sha256": "d781799cabec227acb67a8fdcf1fbd093fc67d7d3c8e8807c690b593603ce57a"
+      },
+      "state": "preparing",
+      "target_digest": "cf9dc8eca260d70864dd7517e1844f43fd5db1b8f036618fce59c134ac77a4b6"
+    }
+  }
 }
