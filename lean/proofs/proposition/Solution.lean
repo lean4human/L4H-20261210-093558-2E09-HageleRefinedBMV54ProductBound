@@ -12,6 +12,7 @@ private theorem hagele54_words_perm :
       List.cons_append, List.nil_append]
     decide +kernel
 
+open scoped ComplexOrder in
 theorem wishpool_solution : wishpool_target_prop := by
   intro d A B hA hB
   have eval_eq (w : List Bool) : hagele54Eval A B w = evalWord A B w := by
