@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be a positive integer and let $A,B\\in M_d(\\mathbb C)$ be positive semidefinite.",
+      "id": "finite-psd-pairs",
+      "lean_fragment": "∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ), A.PosSemidef → B.PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal W_{5,4}$ be the set of all $\\binom{9}{4}=126$ ordered words with five copies of the letter $A$ and four copies of the letter $B$. For each word $w$, let $w(A,B)$ be the matrix product in the order of its letters.",
+      "id": "ordered-word-enumeration",
+      "lean_fragment": "def hagele54Words : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (hagele54Words 0 b).map (false :: ·)\n  | a + 1, 0 => (hagele54Words a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (hagele54Words a (b + 1)).map (true :: ·) ++\n      (hagele54Words (a + 1) b).map (false :: ·)\n\n/-- Evaluate an ordered word by multiplying its matrix letters. -/\nnoncomputable def hagele54Eval {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * hagele54Eval A B w\n  | false :: w => B * hagele54Eval A B w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\frac{1}{126}\\sum_{w\\in\\mathcal W_{5,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr)\n\\ \\ge\\ \\operatorname{Tr}\\bigl((A^{5/4} B)^4\\bigr).\n$$\n\nHere $\\operatorname{Tr}$ is the ordinary unnormalized trace and $A^{5/4}$ is the spectral power, also defined for singular $A$.",
+      "id": "spectral-power-comparison",
+      "lean_fragment": "126 * (Matrix.trace (((A ^ (5 / 4 : ℝ)) * B) ^ 4)).re ≤\n      ((hagele54Words 5 4).map fun w ↦ (Matrix.trace (hagele54Eval A B w)).re).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Reversing a word conjugates its trace and permutes the words, so their average trace is real. By cyclicity the right-hand trace equals $\\operatorname{Tr}((A^{5/8} B A^{5/8})^4)$ and is real.",
+      "id": "real-trace-comparison",
+      "lean_fragment": "126 * (Matrix.trace (((A ^ (5 / 4 : ℝ)) * B) ^ 4)).re ≤\n      ((hagele54Words 5 4).map fun w ↦ (Matrix.trace (hagele54Eval A B w)).re).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target also admits $d=0$, where both traces vanish. It compares real parts after multiplying by $126$.",
+      "id": "empty-dimension",
+      "lean_fragment": "∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ), A.PosSemidef → B.PosSemidef →\n    126 * (Matrix.trace (((A ^ (5 / 4 : ℝ)) * B) ^ 4)).re ≤\n      ((hagele54Words 5 4).map fun w ↦ (Matrix.trace (hagele54Eval A B w)).re).sum",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f5b53abb13cf96431caaf297d7384303f3028f45",
+  "reading": {
+    "en": {
+      "contribution": "The target states the extension at (5,4) for two positive semidefinite complex matrices in every finite dimension. Its real trace sum is scaled by the 126 words.",
+      "credit": "Daniel Hägele states the product comparison and proves the range in Theorem 2 of arXiv:2611.00129v1. The TrureTuring contributors give the full finite-dimensional proof in RefinedBMV.product_bound54 at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Hägele’s product comparison bounds the mean trace of a family of ordered matrix words by an evenly spread product. At five copies of A and four of B the paper establishes the comparison through dimension two.",
+      "statement": "Let $d$ be a positive integer and let $A,B\\in M_d(\\mathbb C)$ be positive semidefinite. Let $\\mathcal W_{5,4}$ be the set of all $\\binom{9}{4}=126$ ordered words with five copies of the letter $A$ and four copies of the letter $B$. For each word $w$, let $w(A,B)$ be the matrix product in the order of its letters. Does the following inequality hold for every such pair in every finite dimension?\n\n$$\n\\frac{1}{126}\\sum_{w\\in\\mathcal W_{5,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr)\n\\ \\ge\\ \\operatorname{Tr}\\bigl((A^{5/4} B)^4\\bigr).\n$$\n\nHere $\\operatorname{Tr}$ is the ordinary unnormalized trace and $A^{5/4}$ is the spectral power, also defined for singular $A$. Reversing a word conjugates its trace and permutes the words, so their average trace is real. By cyclicity the right-hand trace equals $\\operatorname{Tr}((A^{5/8} B A^{5/8})^4)$ and is real.",
+      "title": "The refined Bessis–Moussa–Villani spectral-power lower bound at (5,4) in every finite dimension"
+    },
+    "zh": {
+      "contribution": "冻结目标对任意有限维的两块复半正定矩阵陈述这一谱幂乘积下界。Lean 将平均迹乘以有序字总数 126，并在实数上比较。",
+      "credit": "Daniel Hägele 在 arXiv:2611.00129v1 第一节给出谱幂乘积比较，并在定理 2 证明所列范围。TrureTuring 贡献者在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 RefinedBMV.product_bound54 中给出全有限维证明。",
+      "motivation": "Hägele 用交错谱幂乘积的迹为全部有序字的平均迹给出下界。对五个 A 和四个 B 的情形，论文定理 2 覆盖维数至多为二的情形。",
+      "statement": "设 $d$ 为正整数，$A,B\\in M_d(\\mathbb C)$ 为半正定矩阵。令 $\\mathcal W_{5,4}$ 为由五个字母 $A$ 和四个字母 $B$ 组成的全部 $\\binom{9}{4}=126$ 个有序字。对每个字 $w$，记 $w(A,B)$ 为按字母顺序得到的矩阵乘积。对每个有限维数及每一对这样的矩阵，是否都有下列不等式？\n\n$$\n\\frac{1}{126}\\sum_{w\\in\\mathcal W_{5,4}}\\operatorname{Tr}\\bigl(w(A,B)\\bigr)\n\\ \\ge\\ \\operatorname{Tr}\\bigl((A^{5/4} B)^4\\bigr).\n$$\n\n这里 $\\operatorname{Tr}$ 是通常的非归一化矩阵迹，$A^{5/4}$ 是谱幂，在 $A$ 奇异时也有定义。反转字序会把迹变为其复共轭，并置换整个字集，故平均迹为实数。由迹的循环性，右侧等于 $\\operatorname{Tr}((A^{5/8} B A^{5/8})^4)$，也是实数。",
+      "title": "精化 Bessis–Moussa–Villani 猜想在任意有限维的 (5,4) 谱幂乘积下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-093558-2E09-HageleRefinedBMV54ProductBound",
+  "review_scope": {
+    "boundary_cases": "The empty dimension yields zero traces. Positive spectral exponents cover zero eigenvalues, so singular matrices remain in the domain.",
+    "correspondence": {
+      "conclusion": "The mean trace of the 126 words is at least the trace of the fourth matrix power of the product of A^(5/4) and B.",
+      "correspondence": "The Lean list uses true for A and false for B, sums the real trace values, and multiplies the real spectral-product trace by 126 to express the same comparison.",
+      "definitions": "The word set uses every placement of four copies of B among nine slots. The formula uses ordered matrix multiplication, ordinary trace, and the spectral power of A.",
+      "hypotheses": "Both matrices are positive semidefinite over the complex numbers, have the same finite size, and may be singular.",
+      "reviewer": "site-review-tiNjwuMozesHWx99DgPHcn41-2U8QgPs3Xg1_DjofI8",
+      "scope": "Theorem 2 covers this bidegree through dimension two. Lemma 2 derives the separate exponential comparison on exponential inputs. The full product theorem is credited to TrureTuring.",
+      "source_statement": "Printed p. 2 of arXiv:2611.00129v1 defines the average and displays (Eₙ,ₘ). The frozen statement specializes it to (5,4)."
+    },
+    "dependencies": "The target imports Mathlib for matrix algebra, spectral power and trace. The cited Solution.lean uses the pinned TrureTuring declaration with a word permutation and an evaluation equality.",
+    "domains": "Lean represents all finite complex matrix dimensions by Fin d for natural d and requires positive semidefiniteness separately for each factor.",
+    "nonvacuity": "The positive-dimensional cases include scalar positive semidefinite matrices and arbitrary finite-dimensional pairs, including noncommuting positive semidefinite matrices.",
+    "preparer": "site-publication-f5b53abb13cf96431caaf297d7384303f3028f45",
+    "reviewer": "site-review-tiNjwuMozesHWx99DgPHcn41-2U8QgPs3Xg1_DjofI8",
+    "source_sha256": "d781799cabec227acb67a8fdcf1fbd093fc67d7d3c8e8807c690b593603ce57a",
+    "target_digest": "cf9dc8eca260d70864dd7517e1844f43fd5db1b8f036618fce59c134ac77a4b6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Hägele"
+    ],
+    "locator": "arXiv:2611.00129v1, §1, p. 2, (Eₙ,ₘ) at (5,4) and Theorem 2. Lemma 2, p. 3, gives the exponential consequence.",
+    "path": "README.md",
+    "prior_credit": "Daniel Hägele establishes this product comparison for d ≤ 2 in Theorem 2. The TrureTuring contributors prove the full finite-dimensional case at 1161e97e2525bf5f234321685d4420c8c52f30a4 in RefinedBMV.product_bound54, even for Hermitian B.",
+    "revision": "f5b53abb13cf96431caaf297d7384303f3028f45",
+    "sha256": "d781799cabec227acb67a8fdcf1fbd093fc67d7d3c8e8807c690b593603ce57a"
+  },
+  "source_digest": "d781799cabec227acb67a8fdcf1fbd093fc67d7d3c8e8807c690b593603ce57a",
+  "sources": {
+    "README.md": {
+      "sha256": "d781799cabec227acb67a8fdcf1fbd093fc67d7d3c8e8807c690b593603ce57a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder MatrixOrder Topology Matrix.Norms.L2Operator\n\n/-- Enumerate ordered words with a given number of first and second letters. -/\ndef hagele54Words : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (hagele54Words 0 b).map (false :: ·)\n  | a + 1, 0 => (hagele54Words a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (hagele54Words a (b + 1)).map (true :: ·) ++\n      (hagele54Words (a + 1) b).map (false :: ·)\n\n/-- Evaluate an ordered word by multiplying its matrix letters. -/\nnoncomputable def hagele54Eval {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * hagele54Eval A B w\n  | false :: w => B * hagele54Eval A B w\n\n/-- The spectral-power product bound (E₅,₄), scaled by the 126 ordered words. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ), A.PosSemidef → B.PosSemidef →\n    126 * (Matrix.trace (((A ^ (5 / 4 : ℝ)) * B) ^ 4)).re ≤\n      ((hagele54Words 5 4).map fun w ↦ (Matrix.trace (hagele54Eval A B w)).re).sum\n",
+    "state": "preparing",
+    "target_digest": "cf9dc8eca260d70864dd7517e1844f43fd5db1b8f036618fce59c134ac77a4b6"
+  },
+  "target_id": "proposition"
+}
